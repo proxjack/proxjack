@@ -56,7 +56,7 @@
   <img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" />
  </a>
   -->
- <a href="https://www.instagram.com/jacogara/" target="_blank">
+ <a href="https://www.instagram.com/jacogarau/" target="_blank">
   <img src="https://img.shields.io/badge/Instagram-fe4164?style=for-the-badge&logo=instagram&logoColor=white" alt="alsiam" />
  </a>
  <a href="https://www.facebook.com/jacopo.garau/?locale=it_IT" target="_blank">
