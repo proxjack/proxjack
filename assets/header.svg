@@ -4,96 +4,258 @@
       <circle cx="10" cy="10" r="0.8" fill="#1f5c45"/>
     </pattern>
     <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a2a2a"/>
-      <stop offset="1" stop-color="#151515"/>
+      <stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#151515"/>
     </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#ffd77a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <style>
       .cu   { fill: none; stroke: #b8892e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-      .sig  { fill: none; stroke: #ffd77a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
-              stroke-dasharray: 18 600; animation: flow 3.6s linear infinite; filter: drop-shadow(0 0 3px #ffd77a); }
-      .d1 { animation-delay: -0.6s; } .d2 { animation-delay: -1.4s; } .d3 { animation-delay: -2.1s; }
-      .d4 { animation-delay: -2.9s; } .d5 { animation-delay: -1.0s; } .d6 { animation-delay: -3.3s; }
-      @keyframes flow { from { stroke-dashoffset: 618; } to { stroke-dashoffset: 0; } }
-      .pad  { fill: #c9a24a; }
       .via  { fill: #c9a24a; stroke: #0d3b2c; stroke-width: 2.5; }
       .silk { fill: #e9efe9; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-      .led  { fill: #ff4d4d; animation: blink 1.6s steps(1) infinite; }
-      @keyframes blink { 50% { fill: #5a1a1a; } }
-      @media (prefers-reduced-motion: reduce) { .sig, .led { animation: none; } }
+      .clk  { fill: none; stroke: #ffd77a; stroke-width: 2; stroke-dasharray: 2 6; animation: clk .5s linear infinite; }
+      @keyframes clk { to { stroke-dashoffset: -8; } }
+      @media (prefers-reduced-motion: reduce) { .clk { animation: none; } }
     </style>
   </defs>
 
-  <!-- soldermask + grid -->
   <rect width="900" height="240" rx="14" fill="#0d3b2c"/>
   <rect width="900" height="240" rx="14" fill="url(#grid)"/>
   <rect x="6" y="6" width="888" height="228" rx="10" fill="none" stroke="#e9efe9" stroke-opacity=".25" stroke-dasharray="4 6"/>
-
-  <!-- copper traces (left side) -->
-  <path class="cu" d="M20 50 H120 L150 80 H290"/>
-  <path class="cu" d="M20 120 H290"/>
-  <path class="cu" d="M20 190 H110 L140 160 H290"/>
-  <!-- copper traces (right side) -->
-  <path class="cu" d="M610 80 H750 L780 50 H880"/>
-  <path class="cu" d="M610 120 H880"/>
-  <path class="cu" d="M610 160 H760 L790 190 H880"/>
-
-  <!-- signals running along the traces -->
-  <path class="sig d1" d="M20 50 H120 L150 80 H290"/>
-  <path class="sig d2" d="M20 120 H290"/>
-  <path class="sig d3" d="M20 190 H110 L140 160 H290"/>
-  <path class="sig d4" d="M610 80 H750 L780 50 H880"/>
-  <path class="sig d5" d="M610 120 H880"/>
-  <path class="sig d6" d="M610 160 H760 L790 190 H880"/>
-
-  <!-- vias -->
+  <g>
+    <rect x="18" y="42" width="16" height="16" rx="2" fill="#c9a24a"/><circle cx="26" cy="50" r="3.5" fill="#0d3b2c"/>
+    <rect x="18" y="77" width="16" height="16" rx="2" fill="#c9a24a"/><circle cx="26" cy="85" r="3.5" fill="#0d3b2c"/>
+    <rect x="18" y="112" width="16" height="16" rx="2" fill="#c9a24a"/><circle cx="26" cy="120" r="3.5" fill="#0d3b2c"/>
+    <rect x="18" y="147" width="16" height="16" rx="2" fill="#c9a24a"/><circle cx="26" cy="155" r="3.5" fill="#0d3b2c"/>
+    <rect x="18" y="182" width="16" height="16" rx="2" fill="#c9a24a"/><circle cx="26" cy="190" r="3.5" fill="#0d3b2c"/>
+    <text class="silk" x="18" y="30" font-size="10">J1</text>
+  </g>
+  <path class="cu" d="M34 50 H120 L150 80 H276"/>
+  <path class="cu" d="M34 120 H276"/>
+  <path class="cu" d="M34 190 H110 L140 160 H276"/>
+  <path class="cu" d="M624 80 H740 L770 50 H812"/>
+  <path class="cu" d="M624 120 H812"/>
+  <path class="cu" d="M624 160 H750 L780 190 H812"/>
+  <path class="cu" d="M34 85 H70 L85 100 H276"/>
+  <path class="cu" d="M34 155 H70 L85 140 H276"/>
+  <path class="cu" d="M624 100 H690"/><path class="cu" d="M624 140 H690"/>
+  <path class="cu" d="M370 200 V222 H312"/><path class="cu" d="M410 200 V222 H452"/>
+  <path class="clk" d="M370 200 V222 H312"/><path class="clk" d="M410 200 V222 H452"/>
+  <g transform="translate(232 211)">
+    <rect x="0" y="0" width="80" height="22" rx="11" fill="#9aa3a8" stroke="#5f686d" stroke-width="2"/>
+    <text class="silk" x="40" y="15" font-size="10" text-anchor="middle" fill="#1d2326">16.000</text>
+    <text class="silk" x="-18" y="15" font-size="10">Y1</text>
+  </g>
   <circle class="via" cx="120" cy="50" r="6"/>
   <circle class="via" cx="200" cy="120" r="6"/>
   <circle class="via" cx="110" cy="190" r="6"/>
-  <circle class="via" cx="780" cy="50" r="6"/>
-  <circle class="via" cx="700" cy="120" r="6"/>
-  <circle class="via" cx="790" cy="190" r="6"/>
-
-  <!-- SMD passives -->
-  <g transform="translate(220 34)">
-    <rect class="pad" x="0" y="0" width="10" height="14" rx="1.5"/>
-    <rect x="10" y="2" width="16" height="10" fill="#3b2a1a"/>
-    <rect class="pad" x="26" y="0" width="10" height="14" rx="1.5"/>
-    <text class="silk" x="6" y="-6" font-size="10">R1</text>
+  <circle class="via" cx="690" cy="100" r="6"/>
+  <circle class="via" cx="690" cy="140" r="6"/>
+  <circle class="via" cx="770" cy="50" r="6"/>
+  <circle class="via" cx="780" cy="190" r="6"/>
+  <g transform="translate(205 31)">
+    <rect x="0" y="0" width="10" height="14" rx="1.5" fill="#c9a24a"/><rect x="10" y="2" width="16" height="10" fill="#3b2a1a"/>
+    <rect x="26" y="0" width="10" height="14" rx="1.5" fill="#c9a24a"/><text class="silk" x="6" y="-6" font-size="10">R1</text>
   </g>
-  <g transform="translate(660 186)">
-    <rect class="pad" x="0" y="0" width="10" height="14" rx="1.5"/>
-    <rect x="10" y="2" width="16" height="10" fill="#b9a27a"/>
-    <rect class="pad" x="26" y="0" width="10" height="14" rx="1.5"/>
-    <text class="silk" x="6" y="28" font-size="10">C1</text>
-  </g>
-  <!-- status LED -->
-  <g transform="translate(830 92)">
-    <rect class="pad" x="0" y="0" width="8" height="10" rx="1"/>
-    <circle class="led" cx="16" cy="5" r="5"/>
-    <rect class="pad" x="24" y="0" width="8" height="10" rx="1"/>
-    <text class="silk" x="2" y="-6" font-size="10">D1</text>
+  <g transform="translate(470 210)">
+    <rect x="0" y="0" width="10" height="14" rx="1.5" fill="#c9a24a"/><rect x="10" y="2" width="16" height="10" fill="#b9a27a"/>
+    <rect x="26" y="0" width="10" height="14" rx="1.5" fill="#c9a24a"/><text class="silk" x="42" y="12" font-size="10">C1</text>
   </g>
 
-  <!-- the IC: QFP-style package -->
-  <g>
-    <!-- pins left/right -->
-    <g fill="#c9c9c9">
-      <rect x="276" y="76"  width="16" height="8"/><rect x="276" y="96"  width="16" height="8"/>
-      <rect x="276" y="116" width="16" height="8"/><rect x="276" y="136" width="16" height="8"/>
-      <rect x="276" y="156" width="16" height="8"/>
-      <rect x="608" y="76"  width="16" height="8"/><rect x="608" y="96"  width="16" height="8"/>
-      <rect x="608" y="116" width="16" height="8"/><rect x="608" y="136" width="16" height="8"/>
-      <rect x="608" y="156" width="16" height="8"/>
-    </g>
-    <rect x="290" y="40" width="320" height="160" rx="8" fill="url(#chip)" stroke="#000" stroke-width="2"/>
-    <circle cx="310" cy="60" r="5" fill="#0c0c0c" stroke="#3a3a3a"/>
-    <text class="silk" x="450" y="98"  font-size="30" font-weight="700" text-anchor="middle" letter-spacing="2">JACOPO GARAU</text>
-    <text class="silk" x="450" y="128" font-size="15" text-anchor="middle" fill-opacity=".85" letter-spacing="3">ELECTRONICS ENGINEER</text>
-    <text class="silk" x="450" y="170" font-size="12" text-anchor="middle" fill-opacity=".55">JG-2026 · PCB · EMBEDDED · POWER</text>
-    <text class="silk" x="450" y="188" font-size="10" text-anchor="middle" fill-opacity=".4">MADE IN PADOVA · IT</text>
+  <path d="M34 50 H120 L150 80 H276" pathLength="100" fill="none" stroke="#ffd77a" stroke-width="3.2" stroke-linecap="round"
+        stroke-dasharray="22 200" stroke-dashoffset="22" filter="url(#glow)">
+    <animate attributeName="stroke-dashoffset" dur="4.8s" repeatCount="indefinite" calcMode="linear"
+             values="22;22;-100;-100" keyTimes="0.0000;0.0000;0.2292;1.0000"/>
+  </path>
+  <g opacity="0">
+    <circle r="9" fill="url(#halo)"/>
+    <circle r="3.2" fill="#fff6d8"/>
+    <animateMotion dur="4.8s" repeatCount="indefinite" calcMode="linear" path="M34 50 H120 L150 80 H276"
+                   keyPoints="0;0;1;1" keyTimes="0.0000;0.0000;0.2292;1.0000"/>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0.0000;0.0000;0.0042;0.2250;0.2292;1.0000"/>
   </g>
 
-  <!-- board silkscreen -->
+  <path d="M34 120 H276" pathLength="100" fill="none" stroke="#ffd77a" stroke-width="3.2" stroke-linecap="round"
+        stroke-dasharray="22 200" stroke-dashoffset="22" filter="url(#glow)">
+    <animate attributeName="stroke-dashoffset" dur="4.8s" repeatCount="indefinite" calcMode="linear"
+             values="22;22;-100;-100" keyTimes="0.0000;0.0521;0.2604;1.0000"/>
+  </path>
+  <g opacity="0">
+    <circle r="9" fill="url(#halo)"/>
+    <circle r="3.2" fill="#fff6d8"/>
+    <animateMotion dur="4.8s" repeatCount="indefinite" calcMode="linear" path="M34 120 H276"
+                   keyPoints="0;0;1;1" keyTimes="0.0000;0.0521;0.2604;1.0000"/>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0.0000;0.0521;0.0563;0.2563;0.2604;1.0000"/>
+  </g>
+
+  <path d="M34 190 H110 L140 160 H276" pathLength="100" fill="none" stroke="#ffd77a" stroke-width="3.2" stroke-linecap="round"
+        stroke-dasharray="22 200" stroke-dashoffset="22" filter="url(#glow)">
+    <animate attributeName="stroke-dashoffset" dur="4.8s" repeatCount="indefinite" calcMode="linear"
+             values="22;22;-100;-100" keyTimes="0.0000;0.1042;0.3333;1.0000"/>
+  </path>
+  <g opacity="0">
+    <circle r="9" fill="url(#halo)"/>
+    <circle r="3.2" fill="#fff6d8"/>
+    <animateMotion dur="4.8s" repeatCount="indefinite" calcMode="linear" path="M34 190 H110 L140 160 H276"
+                   keyPoints="0;0;1;1" keyTimes="0.0000;0.1042;0.3333;1.0000"/>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0.0000;0.1042;0.1083;0.3292;0.3333;1.0000"/>
+  </g>
+
+  <path d="M624 80 H740 L770 50 H812" pathLength="100" fill="none" stroke="#ffd77a" stroke-width="3.2" stroke-linecap="round"
+        stroke-dasharray="22 200" stroke-dashoffset="22" filter="url(#glow)">
+    <animate attributeName="stroke-dashoffset" dur="4.8s" repeatCount="indefinite" calcMode="linear"
+             values="22;22;-100;-100" keyTimes="0.0000;0.4167;0.6042;1.0000"/>
+  </path>
+  <g opacity="0">
+    <circle r="9" fill="url(#halo)"/>
+    <circle r="3.2" fill="#fff6d8"/>
+    <animateMotion dur="4.8s" repeatCount="indefinite" calcMode="linear" path="M624 80 H740 L770 50 H812"
+                   keyPoints="0;0;1;1" keyTimes="0.0000;0.4167;0.6042;1.0000"/>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0.0000;0.4167;0.4208;0.6000;0.6042;1.0000"/>
+  </g>
+
+  <path d="M624 120 H812" pathLength="100" fill="none" stroke="#ffd77a" stroke-width="3.2" stroke-linecap="round"
+        stroke-dasharray="22 200" stroke-dashoffset="22" filter="url(#glow)">
+    <animate attributeName="stroke-dashoffset" dur="4.8s" repeatCount="indefinite" calcMode="linear"
+             values="22;22;-100;-100" keyTimes="0.0000;0.4688;0.6354;1.0000"/>
+  </path>
+  <g opacity="0">
+    <circle r="9" fill="url(#halo)"/>
+    <circle r="3.2" fill="#fff6d8"/>
+    <animateMotion dur="4.8s" repeatCount="indefinite" calcMode="linear" path="M624 120 H812"
+                   keyPoints="0;0;1;1" keyTimes="0.0000;0.4688;0.6354;1.0000"/>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0.0000;0.4688;0.4729;0.6312;0.6354;1.0000"/>
+  </g>
+
+  <path d="M624 160 H750 L780 190 H812" pathLength="100" fill="none" stroke="#ffd77a" stroke-width="3.2" stroke-linecap="round"
+        stroke-dasharray="22 200" stroke-dashoffset="22" filter="url(#glow)">
+    <animate attributeName="stroke-dashoffset" dur="4.8s" repeatCount="indefinite" calcMode="linear"
+             values="22;22;-100;-100" keyTimes="0.0000;0.5208;0.7083;1.0000"/>
+  </path>
+  <g opacity="0">
+    <circle r="9" fill="url(#halo)"/>
+    <circle r="3.2" fill="#fff6d8"/>
+    <animateMotion dur="4.8s" repeatCount="indefinite" calcMode="linear" path="M624 160 H750 L780 190 H812"
+                   keyPoints="0;0;1;1" keyTimes="0.0000;0.5208;0.7083;1.0000"/>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0.0000;0.5208;0.5250;0.7042;0.7083;1.0000"/>
+  </g>
+
+  <rect x="276" y="76" width="16" height="8" fill="#c9c9c9">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite"
+             values="#c9c9c9;#c9c9c9;#fff1b8;#c9c9c9;#c9c9c9" keyTimes="0.0000;0.2250;0.2292;0.3021;1.0000"/>
+  </rect>
+
+  <rect x="608" y="76" width="16" height="8" fill="#c9c9c9">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite"
+             values="#c9c9c9;#c9c9c9;#fff1b8;#c9c9c9;#c9c9c9" keyTimes="0.0000;0.4125;0.4167;0.4896;1.0000"/>
+  </rect>
+  <rect x="276" y="96" width="16" height="8" fill="#c9c9c9"/>
+  <rect x="608" y="96" width="16" height="8" fill="#c9c9c9"/>
+
+  <rect x="276" y="116" width="16" height="8" fill="#c9c9c9">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite"
+             values="#c9c9c9;#c9c9c9;#fff1b8;#c9c9c9;#c9c9c9" keyTimes="0.0000;0.2563;0.2604;0.3333;1.0000"/>
+  </rect>
+
+  <rect x="608" y="116" width="16" height="8" fill="#c9c9c9">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite"
+             values="#c9c9c9;#c9c9c9;#fff1b8;#c9c9c9;#c9c9c9" keyTimes="0.0000;0.4646;0.4688;0.5417;1.0000"/>
+  </rect>
+  <rect x="276" y="136" width="16" height="8" fill="#c9c9c9"/>
+  <rect x="608" y="136" width="16" height="8" fill="#c9c9c9"/>
+
+  <rect x="276" y="156" width="16" height="8" fill="#c9c9c9">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite"
+             values="#c9c9c9;#c9c9c9;#fff1b8;#c9c9c9;#c9c9c9" keyTimes="0.0000;0.3292;0.3333;0.4063;1.0000"/>
+  </rect>
+
+  <rect x="608" y="156" width="16" height="8" fill="#c9c9c9">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite"
+             values="#c9c9c9;#c9c9c9;#fff1b8;#c9c9c9;#c9c9c9" keyTimes="0.0000;0.5167;0.5208;0.5938;1.0000"/>
+  </rect>
+  <rect x="366" y="198" width="8" height="10" fill="#c9c9c9"/>
+  <rect x="406" y="198" width="8" height="10" fill="#c9c9c9"/>
+
+  <rect x="290" y="40" width="320" height="160" rx="8" fill="url(#chip)" stroke="#000" stroke-width="2"/>
+  <rect x="290" y="40" width="320" height="160" rx="8" fill="none" stroke="#ffd77a" stroke-width="2.5" opacity="0" filter="url(#glow)">
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;.9;.9;0;0" keyTimes="0.0000;0.2396;0.3333;0.4375;0.5208;1.0000"/>
+  </rect>
+  <circle cx="310" cy="60" r="5" fill="#0c0c0c" stroke="#3a3a3a"/>
+  <text class="silk" x="450" y="98" font-size="30" font-weight="700" text-anchor="middle" letter-spacing="2">JACOPO GARAU</text>
+  <text class="silk" x="450" y="128" font-size="15" text-anchor="middle" fill-opacity=".85" letter-spacing="3">ELECTRONICS ENGINEER</text>
+  <text class="silk" x="450" y="170" font-size="12" text-anchor="middle" fill-opacity=".55">JG-2026 · PCB · EMBEDDED · POWER</text>
+  <text class="silk" x="450" y="188" font-size="10" text-anchor="middle" fill-opacity=".4">MADE IN PADOVA · IT</text>
+  <rect x="530" y="183" width="5" height="5" rx="1" fill="#3a3a3a">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite" values="#3a3a3a;#3a3a3a;#ffd77a;#ffd77a;#3a3a3a;#3a3a3a" keyTimes="0.0000;0.2500;0.2604;0.5000;0.5417;1.0000"/>
+  </rect>
+  <rect x="539" y="183" width="5" height="5" rx="1" fill="#3a3a3a">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite" values="#3a3a3a;#3a3a3a;#ffd77a;#ffd77a;#3a3a3a;#3a3a3a" keyTimes="0.0000;0.2812;0.2917;0.5000;0.5417;1.0000"/>
+  </rect>
+  <rect x="548" y="183" width="5" height="5" rx="1" fill="#3a3a3a">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite" values="#3a3a3a;#3a3a3a;#ffd77a;#ffd77a;#3a3a3a;#3a3a3a" keyTimes="0.0000;0.3125;0.3229;0.5000;0.5417;1.0000"/>
+  </rect>
+  <rect x="557" y="183" width="5" height="5" rx="1" fill="#3a3a3a">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite" values="#3a3a3a;#3a3a3a;#ffd77a;#ffd77a;#3a3a3a;#3a3a3a" keyTimes="0.0000;0.3438;0.3542;0.5000;0.5417;1.0000"/>
+  </rect>
+  <rect x="566" y="183" width="5" height="5" rx="1" fill="#3a3a3a">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite" values="#3a3a3a;#3a3a3a;#ffd77a;#ffd77a;#3a3a3a;#3a3a3a" keyTimes="0.0000;0.3750;0.3854;0.5000;0.5417;1.0000"/>
+  </rect>
+  <rect x="575" y="183" width="5" height="5" rx="1" fill="#3a3a3a">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite" values="#3a3a3a;#3a3a3a;#ffd77a;#ffd77a;#3a3a3a;#3a3a3a" keyTimes="0.0000;0.4062;0.4167;0.5000;0.5417;1.0000"/>
+  </rect>
+
+  <g transform="translate(812 50)">
+    <rect x="0" y="-5" width="8" height="10" rx="1" fill="#c9a24a"/>
+    <rect x="24" y="-5" width="8" height="10" rx="1" fill="#c9a24a"/>
+    <circle cx="16" cy="0" r="16" fill="#ff5a4f" opacity="0">
+      <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite"
+               values="0;0;.35;.35;0;0" keyTimes="0.0000;0.6000;0.6042;0.9271;0.9792;1.0000"/>
+    </circle>
+    <circle cx="16" cy="0" r="5.5" fill="#3a1c18">
+      <animate attributeName="fill" dur="4.8s" repeatCount="indefinite"
+               values="#3a1c18;#3a1c18;#ff5a4f;#ff5a4f;#3a1c18;#3a1c18" keyTimes="0.0000;0.6000;0.6042;0.9271;0.9792;1.0000"/>
+    </circle>
+    <text class="silk" x="4" y="-10" font-size="10">D1</text>
+  </g>
+
+  <g transform="translate(812 120)">
+    <rect x="0" y="-5" width="8" height="10" rx="1" fill="#c9a24a"/>
+    <rect x="24" y="-5" width="8" height="10" rx="1" fill="#c9a24a"/>
+    <circle cx="16" cy="0" r="16" fill="#ffc94a" opacity="0">
+      <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite"
+               values="0;0;.35;.35;0;0" keyTimes="0.0000;0.6312;0.6354;0.9271;0.9792;1.0000"/>
+    </circle>
+    <circle cx="16" cy="0" r="5.5" fill="#3a1c18">
+      <animate attributeName="fill" dur="4.8s" repeatCount="indefinite"
+               values="#3a1c18;#3a1c18;#ffc94a;#ffc94a;#3a1c18;#3a1c18" keyTimes="0.0000;0.6312;0.6354;0.9271;0.9792;1.0000"/>
+    </circle>
+    <text class="silk" x="4" y="-10" font-size="10">D2</text>
+  </g>
+
+  <g transform="translate(812 190)">
+    <rect x="0" y="-5" width="8" height="10" rx="1" fill="#c9a24a"/>
+    <rect x="24" y="-5" width="8" height="10" rx="1" fill="#c9a24a"/>
+    <circle cx="16" cy="0" r="16" fill="#4fe08a" opacity="0">
+      <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite"
+               values="0;0;.35;.35;0;0" keyTimes="0.0000;0.7042;0.7083;0.9271;0.9792;1.0000"/>
+    </circle>
+    <circle cx="16" cy="0" r="5.5" fill="#3a1c18">
+      <animate attributeName="fill" dur="4.8s" repeatCount="indefinite"
+               values="#3a1c18;#3a1c18;#4fe08a;#4fe08a;#3a1c18;#3a1c18" keyTimes="0.0000;0.7042;0.7083;0.9271;0.9792;1.0000"/>
+    </circle>
+    <text class="silk" x="4" y="-10" font-size="10">D3</text>
+  </g>
+
   <text class="silk" x="24" y="226" font-size="10" fill-opacity=".55">REV 2026.12</text>
   <text class="silk" x="876" y="226" font-size="10" fill-opacity=".55" text-anchor="end">github.com/proxjack</text>
 </svg>
