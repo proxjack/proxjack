@@ -105,7 +105,7 @@ Typical use: everything between the datasheet and the oscilloscope.
 ### 5.3 Typical Performance Characteristics
 
 <p align="center">
-  <img src="assets/performance.svg" width="100%" alt="Figure 1: productivity rises with tea intake, peaks near 4 cups per day, then collapses past the absolute maximum rating; Monday mornings run lower. Figure 2: bugs remaining drop fast with an oscilloscope and slowly without one." />
+  <img src="assets/github-performance.svg" width="100%" alt="GitHub activity: contributions per week over the last 52 weeks, with measurements (total contributions, commits, streaks) and top languages. Updated daily." />
 </p>
 
 ## 6 · Revision History
