@@ -43,12 +43,16 @@
   <path class="cu" d="M34 85 H70 L85 100 H276"/>
   <path class="cu" d="M34 155 H70 L85 140 H276"/>
   <path class="cu" d="M624 100 H690"/><path class="cu" d="M624 140 H690"/>
-  <path class="cu" d="M370 200 V222 H312"/><path class="cu" d="M410 200 V222 H452"/>
-  <path class="clk" d="M370 200 V222 H312"/><path class="clk" d="M410 200 V222 H452"/>
+  <path class="cu" d="M370 200 V222 H312"/><path class="cu" d="M232 222 H212"/>
+  <path class="clk" d="M370 200 V222 H312"/>
+  <path class="cu" d="M410 200 V217 H475"/><path class="cu" d="M501 217 H532"/>
+  <path class="cu" d="M210 38 H172"/><path class="cu" d="M236 38 H255 V80"/>
+  <circle cx="255" cy="80" r="4" fill="#b8892e"/>
+  <path class="cu" d="M659 25 H590 V36"/><path class="cu" d="M740 25 H786"/>
   <g transform="translate(232 211)">
     <rect x="0" y="0" width="80" height="22" rx="11" fill="#9aa3a8" stroke="#5f686d" stroke-width="2"/>
     <text class="silk" x="40" y="15" font-size="10" text-anchor="middle" fill="#1d2326">16.000</text>
-    <text class="silk" x="-18" y="15" font-size="10">Y1</text>
+    <text class="silk" x="0" y="-4" font-size="10">Y1</text>
   </g>
   <circle class="via" cx="120" cy="50" r="6"/>
   <circle class="via" cx="200" cy="120" r="6"/>
@@ -57,24 +61,29 @@
   <circle class="via" cx="690" cy="140" r="6"/>
   <circle class="via" cx="770" cy="50" r="6"/>
   <circle class="via" cx="780" cy="190" r="6"/>
+  <circle class="via" cx="166" cy="38" r="6"/>
+  <circle class="via" cx="206" cy="222" r="6"/>
+  <circle class="via" cx="538" cy="217" r="6"/>
+  <circle class="via" cx="792" cy="25" r="6"/>
   <g transform="translate(205 31)">
     <rect x="0" y="0" width="10" height="14" rx="1.5" fill="#c9a24a"/><rect x="10" y="2" width="16" height="10" fill="#3b2a1a"/>
     <rect x="26" y="0" width="10" height="14" rx="1.5" fill="#c9a24a"/><text class="silk" x="6" y="-6" font-size="10">R1</text>
   </g>
   <g transform="translate(470 210)">
     <rect x="0" y="0" width="10" height="14" rx="1.5" fill="#c9a24a"/><rect x="10" y="2" width="16" height="10" fill="#b9a27a"/>
-    <rect x="26" y="0" width="10" height="14" rx="1.5" fill="#c9a24a"/><text class="silk" x="42" y="12" font-size="10">C1</text>
+    <rect x="26" y="0" width="10" height="14" rx="1.5" fill="#c9a24a"/><text class="silk" x="10" y="-4" font-size="10">C1</text>
   </g>
 
   <g transform="translate(665 14)">
     <text class="silk" x="-2" y="-4" font-size="10">BT1</text>
-    <text class="silk" x="-12" y="15" font-size="11" fill-opacity=".7">−</text>
+    <rect x="-10" y="6" width="8" height="10" rx="1" fill="#c9a24a"/>
+    <text class="silk" x="-22" y="15" font-size="11" fill-opacity=".7">−</text>
     <rect x="0" y="0" width="70" height="22" rx="4" fill="#161616" stroke="#8a8f93" stroke-width="2">
       <animate attributeName="stroke" dur="9.6s" repeatCount="indefinite"
                values="#8a8f93;#8a8f93;#4fe08a;#4fe08a;#8a8f93" keyTimes="0.0000;0.7900;0.8000;0.9700;1.0000"/>
     </rect>
     <rect x="70" y="7" width="5" height="8" rx="1.5" fill="#8a8f93"/>
-    <text class="silk" x="79" y="15" font-size="11" fill-opacity=".7">+</text>
+    <text class="silk" x="74" y="-3" font-size="11" fill-opacity=".7">+</text>
     <rect x="4" y="4" width="11" height="14" rx="1.5" fill="#ff5a4f" opacity="0">
       <animate attributeName="opacity" dur="9.6s" repeatCount="indefinite" calcMode="discrete"
                values="0;1;0" keyTimes="0.0000;0.0500;0.9700"/>
@@ -100,27 +109,27 @@
       <animate attributeName="visibility" dur="9.6s" repeatCount="indefinite" calcMode="discrete"
                values="visible;hidden;visible" keyTimes="0.0000;0.8000;0.9700"/>
     </path>
-    <text class="silk" x="92" y="15" font-size="10" visibility="hidden">0%
+    <text class="silk" x="68" y="-3" font-size="10" text-anchor="end" visibility="hidden">0%
       <animate attributeName="visibility" dur="9.6s" repeatCount="indefinite" calcMode="discrete"
                values="visible;hidden;visible" keyTimes="0.0000;0.0500;0.9700"/>
     </text>
-    <text class="silk" x="92" y="15" font-size="10" visibility="hidden">20%
+    <text class="silk" x="68" y="-3" font-size="10" text-anchor="end" visibility="hidden">20%
       <animate attributeName="visibility" dur="9.6s" repeatCount="indefinite" calcMode="discrete"
                values="hidden;visible;hidden" keyTimes="0.0000;0.0500;0.2000"/>
     </text>
-    <text class="silk" x="92" y="15" font-size="10" visibility="hidden">40%
+    <text class="silk" x="68" y="-3" font-size="10" text-anchor="end" visibility="hidden">40%
       <animate attributeName="visibility" dur="9.6s" repeatCount="indefinite" calcMode="discrete"
                values="hidden;visible;hidden" keyTimes="0.0000;0.2000;0.3500"/>
     </text>
-    <text class="silk" x="92" y="15" font-size="10" visibility="hidden">60%
+    <text class="silk" x="68" y="-3" font-size="10" text-anchor="end" visibility="hidden">60%
       <animate attributeName="visibility" dur="9.6s" repeatCount="indefinite" calcMode="discrete"
                values="hidden;visible;hidden" keyTimes="0.0000;0.3500;0.5000"/>
     </text>
-    <text class="silk" x="92" y="15" font-size="10" visibility="hidden">80%
+    <text class="silk" x="68" y="-3" font-size="10" text-anchor="end" visibility="hidden">80%
       <animate attributeName="visibility" dur="9.6s" repeatCount="indefinite" calcMode="discrete"
                values="hidden;visible;hidden" keyTimes="0.0000;0.5000;0.6500"/>
     </text>
-    <text class="silk" x="92" y="15" font-size="10" visibility="hidden">100%
+    <text class="silk" x="68" y="-3" font-size="10" text-anchor="end" visibility="hidden">100%
       <animate attributeName="visibility" dur="9.6s" repeatCount="indefinite" calcMode="discrete"
                values="hidden;visible;hidden" keyTimes="0.0000;0.6500;0.9700"/>
     </text>
@@ -243,6 +252,7 @@
     <animate attributeName="fill" dur="4.8s" repeatCount="indefinite"
              values="#c9c9c9;#c9c9c9;#fff1b8;#c9c9c9;#c9c9c9" keyTimes="0.0000;0.5167;0.5208;0.5938;1.0000"/>
   </rect>
+  <rect x="586" y="30" width="8" height="10" fill="#c9c9c9"/>
   <rect x="366" y="198" width="8" height="10" fill="#c9c9c9"/>
   <rect x="406" y="198" width="8" height="10" fill="#c9c9c9"/>
 

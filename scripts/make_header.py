@@ -95,13 +95,14 @@ def battery(x0, y0):
     o = [f'''
   <g transform="translate({x0} {y0})">
     <text class="silk" x="-2" y="-4" font-size="10">BT1</text>
-    <text class="silk" x="-12" y="15" font-size="11" fill-opacity=".7">−</text>
+    <rect x="-10" y="6" width="8" height="10" rx="1" fill="#c9a24a"/>
+    <text class="silk" x="-22" y="15" font-size="11" fill-opacity=".7">−</text>
     <rect x="0" y="0" width="70" height="22" rx="4" fill="#161616" stroke="#8a8f93" stroke-width="2">
       <animate attributeName="stroke" dur="{TB}s" repeatCount="indefinite"
                values="#8a8f93;#8a8f93;#4fe08a;#4fe08a;#8a8f93" keyTimes="{k(0, full_at - .01, full_at, reset_at, 1)}"/>
     </rect>
     <rect x="70" y="7" width="5" height="8" rx="1.5" fill="#8a8f93"/>
-    <text class="silk" x="79" y="15" font-size="11" fill-opacity=".7">+</text>''']
+    <text class="silk" x="74" y="-3" font-size="11" fill-opacity=".7">+</text>''']
     for i in range(5):
         on = 0.05 + i * 0.15
         o.append(f'''    <rect x="{4 + i * 13}" y="4" width="11" height="14" rx="1.5" fill="{seg_cols[i]}" opacity="0">
@@ -118,7 +119,7 @@ def battery(x0, y0):
     steps = [("0%", 0.0)] + [(f"{(i + 1) * 20}%", 0.05 + i * 0.15) for i in range(5)]
     for j, (label, t0) in enumerate(steps):
         t1 = steps[j + 1][1] if j + 1 < len(steps) else reset_at
-        o.append(f'''    <text class="silk" x="92" y="15" font-size="10" visibility="hidden">{label}
+        o.append(f'''    <text class="silk" x="68" y="-3" font-size="10" text-anchor="end" visibility="hidden">{label}
       <animate attributeName="visibility" dur="{TB}s" repeatCount="indefinite" calcMode="discrete"
                values="{'hidden;visible;hidden' if t0 > 0 else 'visible;hidden;visible'}" keyTimes="{k(0, t0, t1) if t0 > 0 else k(0, t1, reset_at)}"/>
     </text>''')
@@ -174,15 +175,23 @@ def build():
     a('  <path class="cu" d="M34 155 H70 L85 140 H276"/>')
     a('  <path class="cu" d="M624 100 H690"/><path class="cu" d="M624 140 H690"/>')
     # crystal Y1 below the chip, clocked
-    a('  <path class="cu" d="M370 200 V222 H312"/><path class="cu" d="M410 200 V222 H452"/>')
-    a('  <path class="clk" d="M370 200 V222 H312"/><path class="clk" d="M410 200 V222 H452"/>')
+    a('  <path class="cu" d="M370 200 V222 H312"/><path class="cu" d="M232 222 H212"/>')
+    a('  <path class="clk" d="M370 200 V222 H312"/>')
+    # C1: decoupling cap from the VCC pin to a GND via
+    a('  <path class="cu" d="M410 200 V217 H475"/><path class="cu" d="M501 217 H532"/>')
+    # R1: pull-up on the first input line (VCC via -> R1 -> trace)
+    a('  <path class="cu" d="M210 38 H172"/><path class="cu" d="M236 38 H255 V80"/>')
+    a(f'  <circle cx="255" cy="80" r="4" fill="{COPPER}"/>')
+    # BT1: minus to the IC VBAT pin on the top edge, plus to a via
+    a('  <path class="cu" d="M659 25 H590 V36"/><path class="cu" d="M740 25 H786"/>')
     a(f'''  <g transform="translate(232 211)">
     <rect x="0" y="0" width="80" height="22" rx="11" fill="#9aa3a8" stroke="#5f686d" stroke-width="2"/>
     <text class="silk" x="40" y="15" font-size="10" text-anchor="middle" fill="#1d2326">16.000</text>
-    <text class="silk" x="-18" y="15" font-size="10">Y1</text>
+    <text class="silk" x="0" y="-4" font-size="10">Y1</text>
   </g>''')
 
-    for x, y in [(120, 50), (200, 120), (110, 190), (690, 100), (690, 140), (770, 50), (780, 190)]:
+    for x, y in [(120, 50), (200, 120), (110, 190), (690, 100), (690, 140), (770, 50), (780, 190),
+                 (166, 38), (206, 222), (538, 217), (792, 25)]:
         a(f'  <circle class="via" cx="{x}" cy="{y}" r="6"/>')
 
     # passives
@@ -192,7 +201,7 @@ def build():
   </g>
   <g transform="translate(470 210)">
     <rect x="0" y="0" width="10" height="14" rx="1.5" fill="{PAD}"/><rect x="10" y="2" width="16" height="10" fill="#b9a27a"/>
-    <rect x="26" y="0" width="10" height="14" rx="1.5" fill="{PAD}"/><text class="silk" x="42" y="12" font-size="10">C1</text>
+    <rect x="26" y="0" width="10" height="14" rx="1.5" fill="{PAD}"/><text class="silk" x="10" y="-4" font-size="10">C1</text>
   </g>''')
 
     a(battery(665, 14))
@@ -209,6 +218,7 @@ def build():
     for y in (80, 100, 120, 140, 160):
         a(pin_flash(276, y, arrive[y]) if y in arrive else f'  <rect x="276" y="{y-4}" width="16" height="8" fill="{PIN}"/>')
         a(pin_flash(608, y, depart[y]) if y in depart else f'  <rect x="608" y="{y-4}" width="16" height="8" fill="{PIN}"/>')
+    a(f'  <rect x="586" y="30" width="8" height="10" fill="{PIN}"/>')
     for x in (370, 410):
         a(f'  <rect x="{x-4}" y="198" width="8" height="10" fill="{PIN}"/>')
     proc = keytimes(0, 1.15, 1.6, 2.1, 2.5, T)
