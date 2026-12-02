@@ -11,7 +11,20 @@
   </tr>
 </table>
 
-## 1 · Features
+## 1 · Typical Applications
+
+| Project | What it is | Stack |
+|:--------|:-----------|:-----:|
+| [**BatteryPerformanceManager**](https://github.com/proxjack/BatteryPerformanceManager) | Windows tray app for Dell laptops: switch battery charge profiles and Dell Optimizer performance modes in one click | C# |
+| [**Master-Thesis**](https://github.com/proxjack/Master-Thesis) | M.Sc. thesis in Electronic Engineering <!-- TODO: add the topic in a few words --> | LaTeX |
+| [**Tesi_triennale**](https://github.com/proxjack/Tesi_triennale) | B.Sc. thesis in Electronic Engineering, 2023/2024 <!-- TODO: add the topic --> | LaTeX |
+| [**TestBoard**](https://github.com/proxjack/TestBoard) | <!-- TODO: describe it --> Test board | HTML |
+
+<!-- TODO: a 3D render or a photo of a board you designed makes this section stand out:
+<p align="center"><img src="assets/board-render.png" width="70%" alt="PCB render" /></p>
+-->
+
+## 2 · Features
 
 - **Hardware design**: schematic capture and PCB layout, from the first prototype to a board you can produce
 - **Embedded firmware**: C/C++ on microcontrollers, serial protocols, bring-up and debugging on the bench
@@ -19,7 +32,7 @@
 - **Tooling**: small desktop and CLI tools that make the hardware easier to test and use
 - Low quiescent current, high curiosity
 
-## 2 · Description
+## 3 · Description
 
 The **JG-2026** is an electronics engineer based in Padova (B.Sc. and M.Sc. in Electronic Engineering).
 It turns ideas into schematics, schematics into boards, and boards into products that actually work.
@@ -27,7 +40,7 @@ Typical use: everything between the datasheet and the oscilloscope.
 
 <!-- TODO: add one line about your current role, e.g. "Currently: R&D hardware engineer at <company>" -->
 
-## 3 · Pin Configuration and Functions
+## 4 · Pin Configuration and Functions
 
 ```
               ┌──────────╮╭──────────┐
@@ -50,9 +63,9 @@ Typical use: everything between the datasheet and the oscilloscope.
 | 7 | TX | O | Shipping hardware and code, see *Typical Applications* |
 | 8 | EN | I | Active high: open to collaborations on hardware projects |
 
-## 4 · Specifications
+## 5 · Specifications
 
-### 4.1 Absolute Maximum Ratings
+### 5.1 Absolute Maximum Ratings
 
 <sub>Stresses beyond these limits may cause permanent damage to the device.</sub>
 
@@ -63,7 +76,7 @@ Typical use: everything between the datasheet and the oscilloscope.
 | Unrouted nets before tape-out | 0 | — |
 | Undocumented magic numbers | 0 | — |
 
-### 4.2 Electrical Characteristics
+### 5.2 Electrical Characteristics
 
 <sub>T<sub>A</sub> = 25 °C, typical values unless otherwise noted.</sub>
 
@@ -89,24 +102,11 @@ Typical use: everything between the datasheet and the oscilloscope.
   <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
 </p>
 
-### 4.3 Typical Performance Characteristics
+### 5.3 Typical Performance Characteristics
 
 <p align="center">
   <img src="assets/performance.svg" width="100%" alt="Figure 1: productivity rises with tea intake, peaks near 4 cups per day, then collapses past the absolute maximum rating; Monday mornings run lower. Figure 2: bugs remaining drop fast with an oscilloscope and slowly without one." />
 </p>
-
-## 5 · Typical Applications
-
-| Project | What it is | Stack |
-|:--------|:-----------|:-----:|
-| [**BatteryPerformanceManager**](https://github.com/proxjack/BatteryPerformanceManager) | Windows tray app for Dell laptops: switch battery charge profiles and Dell Optimizer performance modes in one click | C# |
-| [**Master-Thesis**](https://github.com/proxjack/Master-Thesis) | M.Sc. thesis in Electronic Engineering <!-- TODO: add the topic in a few words --> | LaTeX |
-| [**Tesi_triennale**](https://github.com/proxjack/Tesi_triennale) | B.Sc. thesis in Electronic Engineering, 2023/2024 <!-- TODO: add the topic --> | LaTeX |
-| [**TestBoard**](https://github.com/proxjack/TestBoard) | <!-- TODO: describe it --> Test board | HTML |
-
-<!-- TODO: a 3D render or a photo of a board you designed makes this section stand out:
-<p align="center"><img src="assets/board-render.png" width="70%" alt="PCB render" /></p>
--->
 
 ## 6 · Revision History
 
