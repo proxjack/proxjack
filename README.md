@@ -41,7 +41,7 @@ Typical use: everything between the datasheet and the oscilloscope.
 
 | Pin | Name | Type | Function |
 |:---:|:-----|:----:|:---------|
-| 1 | VCC | Power | Coffee input. See *Absolute Maximum Ratings* |
+| 1 | VCC | Power | Tea input. See *Absolute Maximum Ratings* |
 | 2 | SDA | I/O | [LinkedIn](https://linkedin.com/in/jacopo-garau) |
 | 3 | SCL | O | [Repositories](https://github.com/proxjack?tab=repositories) |
 | 4 | GND | Power | Padova, Italy |
@@ -58,7 +58,7 @@ Typical use: everything between the datasheet and the oscilloscope.
 
 | Parameter | Max | Unit |
 |:----------|----:|:----:|
-| Coffee intake | 4 | cups/day |
+| Tea intake | 4 | cups/day |
 | Time without an oscilloscope | 48 | h |
 | Unrouted nets before tape-out | 0 | — |
 | Undocumented magic numbers | 0 | — |
@@ -87,6 +87,12 @@ Typical use: everything between the datasheet and the oscilloscope.
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/LaTeX-008080?style=flat-square&logo=latex&logoColor=white" alt="LaTeX" />
   <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
+</p>
+
+### 4.3 Typical Performance Characteristics
+
+<p align="center">
+  <img src="assets/performance.svg" width="100%" alt="Figure 1: productivity rises with tea intake, peaks near 4 cups per day, then collapses past the absolute maximum rating; Monday mornings run lower. Figure 2: bugs remaining drop fast with an oscilloscope and slowly without one." />
 </p>
 
 ## 5 · Typical Applications
