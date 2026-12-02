@@ -15,6 +15,7 @@
 
 | Project | What it is | Stack |
 |:--------|:-----------|:-----:|
+| [**ToDoTree**](https://github.com/Sochi-inc/ToDoTree) | Interactive cloud-node trees for process flows and to-dos (single HTML file, offline) | HTML |
 | [**BatteryPerformanceManager**](https://github.com/proxjack/BatteryPerformanceManager) | Windows tray app for Dell laptops: switch battery charge profiles and Dell Optimizer performance modes in one click | C# |
 | [**Master-Thesis**](https://github.com/proxjack/Master-Thesis) | M.Sc. thesis in Electronic Engineering <!-- TODO: add the topic in a few words --> | LaTeX |
 | [**Tesi_triennale**](https://github.com/proxjack/Tesi_triennale) | B.Sc. thesis in Electronic Engineering, 2023/2024 <!-- TODO: add the topic --> | LaTeX |
