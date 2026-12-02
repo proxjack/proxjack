@@ -86,6 +86,46 @@ def led(x, y, color, on_at, name):
   </g>'''
 
 
+def battery(x0, y0):
+    """Small cell BT1 that charges segment by segment over two loops, then resets."""
+    TB = 2 * T
+    k = lambda *ts: ";".join(f"{max(0.0, min(1.0, t)):.4f}" for t in ts)
+    seg_cols = ["#ff5a4f", "#ffc94a", "#ffc94a", "#4fe08a", "#4fe08a"]
+    full_at, reset_at = 0.80, 0.97
+    o = [f'''
+  <g transform="translate({x0} {y0})">
+    <text class="silk" x="-2" y="-4" font-size="10">BT1</text>
+    <text class="silk" x="-12" y="15" font-size="11" fill-opacity=".7">−</text>
+    <rect x="0" y="0" width="70" height="22" rx="4" fill="#161616" stroke="#8a8f93" stroke-width="2">
+      <animate attributeName="stroke" dur="{TB}s" repeatCount="indefinite"
+               values="#8a8f93;#8a8f93;#4fe08a;#4fe08a;#8a8f93" keyTimes="{k(0, full_at - .01, full_at, reset_at, 1)}"/>
+    </rect>
+    <rect x="70" y="7" width="5" height="8" rx="1.5" fill="#8a8f93"/>
+    <text class="silk" x="79" y="15" font-size="11" fill-opacity=".7">+</text>''']
+    for i in range(5):
+        on = 0.05 + i * 0.15
+        o.append(f'''    <rect x="{4 + i * 13}" y="4" width="11" height="14" rx="1.5" fill="{seg_cols[i]}" opacity="0">
+      <animate attributeName="opacity" dur="{TB}s" repeatCount="indefinite" calcMode="discrete"
+               values="0;1;0" keyTimes="{k(0, on, reset_at)}"/>
+    </rect>''')
+    # charging bolt: blinks while charging, hidden once full
+    o.append(f'''    <path d="M38 2 L29 12 H35 L32 20 L41 10 H35 Z" fill="#fff6d8" stroke="#161616" stroke-width="1.2" stroke-linejoin="round">
+      <animate attributeName="opacity" dur="{T / 4}s" repeatCount="indefinite" values="1;.25;1"/>
+      <animate attributeName="visibility" dur="{TB}s" repeatCount="indefinite" calcMode="discrete"
+               values="visible;hidden;visible" keyTimes="{k(0, full_at, reset_at)}"/>
+    </path>''')
+    # percentage readout, one label per step
+    steps = [("0%", 0.0)] + [(f"{(i + 1) * 20}%", 0.05 + i * 0.15) for i in range(5)]
+    for j, (label, t0) in enumerate(steps):
+        t1 = steps[j + 1][1] if j + 1 < len(steps) else reset_at
+        o.append(f'''    <text class="silk" x="92" y="15" font-size="10" visibility="hidden">{label}
+      <animate attributeName="visibility" dur="{TB}s" repeatCount="indefinite" calcMode="discrete"
+               values="{'hidden;visible;hidden' if t0 > 0 else 'visible;hidden;visible'}" keyTimes="{k(0, t0, t1) if t0 > 0 else k(0, t1, reset_at)}"/>
+    </text>''')
+    o.append('  </g>')
+    return "\n".join(o)
+
+
 def build():
     o = []
     a = o.append
@@ -154,6 +194,8 @@ def build():
     <rect x="0" y="0" width="10" height="14" rx="1.5" fill="{PAD}"/><rect x="10" y="2" width="16" height="10" fill="#b9a27a"/>
     <rect x="26" y="0" width="10" height="14" rx="1.5" fill="{PAD}"/><text class="silk" x="42" y="12" font-size="10">C1</text>
   </g>''')
+
+    a(battery(665, 14))
 
     # packets
     for p, s, tr, _ in INPUTS:
