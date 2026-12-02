@@ -1,159 +1,117 @@
-<!--
-<h2 align="center">
-  Welcome to Al Siam World!
-  <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="28">
-</h2>
--->
-
-<!--
 <p align="center">
-  <a href="https://github.com/alsiam"><img src="https://readme-typing-svg.herokuapp.com/?lines=Self%20Taught%20Programmer;Front%20End%20Developer;1.5%2B%20years%20of%20coding%20experience;Always%20learning%20new%20things&center=true&width=380&height=45"></a>
+  <img src="assets/header.svg" width="100%" alt="Jacopo Garau — Electronics Engineer" />
 </p>
 
+<table>
+  <tr>
+    <td><b>JG-2026</b></td>
+    <td>Electronics Engineer · PCB design · Embedded</td>
+    <td>Padova, IT</td>
+    <td><code>REV 2026.12</code></td>
+  </tr>
+</table>
 
+## 1 · Features
 
-<a href="https://komarev.com/ghpvc/?username=alsiam">
-  <img align="right" src="https://komarev.com/ghpvc/?username=alsiam&label=Visitors&color=0e75b6&style=flat" alt="Profile visitor" />
-</a>
+- **Hardware design**: schematic capture and PCB layout, from the first prototype to a board you can produce
+- **Embedded firmware**: C/C++ on microcontrollers, serial protocols, bring-up and debugging on the bench
+- **Power and batteries**: charging, battery management and power stages
+- **Tooling**: small desktop and CLI tools that make the hardware easier to test and use
+- Low quiescent current, high curiosity
 
+## 2 · Description
 
+The **JG-2026** is an electronics engineer based in Padova (B.Sc. and M.Sc. in Electronic Engineering).
+It turns ideas into schematics, schematics into boards, and boards into products that actually work.
+Typical use: everything between the datasheet and the oscilloscope.
 
-[![wakatime](https://wakatime.com/badge/user/eebb3dd8-d9b2-40de-9b88-6fd6cac99dbc.svg)](https://wakatime.com/@eebb3dd8-d9b2-40de-9b88-6fd6cac99dbc)
--->
-<!-- Intro  -->
-<h3 align="center">
-        <samp>&gt; Hey There!, I am
-                <b>Jacopo</b>
-        </samp>
-</h3>
+<!-- TODO: add one line about your current role, e.g. "Currently: R&D hardware engineer at <company>" -->
 
+## 3 · Pin Configuration and Functions
 
-<p align="center"> 
-  <samp>
-   <!--
-    <a href="https://www.google.com/search?q=Al+Siam">「 Google Me 」</a>
-    -->
-    <br>
-    「 I am an Electronic Engeneering student based in <b>Padova</b> 」
-    <br>
-    <br>
-  </samp>
-</p>
+```
+              ┌──────────╮╭──────────┐
+   VCC   1 ───┤          ╰╯          ├─── 8  EN
+   SDA   2 ───┤                      ├─── 7  TX
+   SCL   3 ───┤       JG-2026        ├─── 6  RX
+   GND   4 ───┤                      ├─── 5  NC
+              └──────────────────────┘
+                     DIP-8 (top view)
+```
 
-<p align="center">
-  <!--
- <a href="https://alsiam.com" target="blank">
-  <img src="https://img.shields.io/badge/Website-DC143C?style=for-the-badge&logo=medium&logoColor=white" alt="alsiam" />
- </a>
- -->
- <a href="https://linkedin.com/in/jacopo-garau" target="_blank">
-  <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="alsiam"/>
- </a>
- <!-- <a href="https://dev.to/alsiam" target="_blank">
-  <img src="https://img.shields.io/badge/dev.to-0A0A0A?style=for-the-badge&logo=dev.to&logoColor=white" alt="alsiam" />
- </a>
- <a href="https://twitter.com/_alsiam" target="_blank">
-  <img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" />
- </a>
-  -->
- <a href="https://www.instagram.com/jacogarau/" target="_blank">
-  <img src="https://img.shields.io/badge/Instagram-fe4164?style=for-the-badge&logo=instagram&logoColor=white" alt="alsiam" />
- </a>
- <a href="https://www.facebook.com/jacopo.garau/?locale=it_IT" target="_blank">
-  <img src="https://img.shields.io/badge/Facebook-20BEFF?&style=for-the-badge&logo=facebook&logoColor=white" alt="alsiam"  />
-  </a> 
-</p>
-<br />
+| Pin | Name | Type | Function |
+|:---:|:-----|:----:|:---------|
+| 1 | VCC | Power | Coffee input. See *Absolute Maximum Ratings* |
+| 2 | SDA | I/O | [LinkedIn](https://linkedin.com/in/jacopo-garau) |
+| 3 | SCL | O | [Repositories](https://github.com/proxjack?tab=repositories) |
+| 4 | GND | Power | Padova, Italy |
+| 5 | NC | — | Not connected (reserved for future projects) |
+| 6 | RX | I | Open an [issue](https://github.com/proxjack/proxjack/issues) to say hi <!-- TODO: or add your email here --> |
+| 7 | TX | O | Shipping hardware and code, see *Typical Applications* |
+| 8 | EN | I | Active high: open to collaborations on hardware projects |
 
-<!-- About Section -->
- # About me
- 
+## 4 · Specifications
+
+### 4.1 Absolute Maximum Ratings
+
+<sub>Stresses beyond these limits may cause permanent damage to the device.</sub>
+
+| Parameter | Max | Unit |
+|:----------|----:|:----:|
+| Coffee intake | 4 | cups/day |
+| Time without an oscilloscope | 48 | h |
+| Unrouted nets before tape-out | 0 | — |
+| Undocumented magic numbers | 0 | — |
+
+### 4.2 Electrical Characteristics
+
+<sub>T<sub>A</sub> = 25 °C, typical values unless otherwise noted.</sub>
+
+| Parameter | Test conditions | Typ |
+|:----------|:----------------|:---:|
+| PCB design | Altium Designer, KiCad | ▰▰▰▰▱ |
+| Embedded firmware | C, C++ | ▰▰▰▰▱ |
+| Circuit simulation | LTspice | ▰▰▰▱▱ |
+| Desktop tools | C#, .NET | ▰▰▰▱▱ |
+| Scripting and automation | Python | ▰▰▰▱▱ |
+| Technical writing | LaTeX | ▰▰▰▰▱ |
+
+<!-- TODO: check the tools and the levels; add the MCU families you use (e.g. STM32, ESP32) -->
+
 <p>
- <img align="right" width="350" src="/assets/gifimmage.gif" alt="Coding gif" />
-  
- ✌️ &emsp; Enjoy to do electronics <br/><br/>
-  <!--
- ❤️ &emsp; Love to writing code and learning new features<br/><br/>
-
- 📧 &emsp; Reach me anytime: alsiam.dev@gmail.com<br/><br/>
- 💬 &emsp; Ask me about anything [here](https://github.com/alsiam/alsiam/issues)
- -->
-
+  <img src="https://img.shields.io/badge/Altium_Designer-A5915F?style=flat-square" alt="Altium Designer" />
+  <img src="https://img.shields.io/badge/KiCad-314CB0?style=flat-square&logo=kicad&logoColor=white" alt="KiCad" />
+  <img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black" alt="C" />
+  <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
+  <img src="https://img.shields.io/badge/C%23_/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="C# / .NET" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/LaTeX-008080?style=flat-square&logo=latex&logoColor=white" alt="LaTeX" />
+  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
 </p>
 
-<br/>
-<br/>
-<br/>
+## 5 · Typical Applications
 
-## Use To Code
-<p align="left">
-  C++
-</p>
+| Project | What it is | Stack |
+|:--------|:-----------|:-----:|
+| [**BatteryPerformanceManager**](https://github.com/proxjack/BatteryPerformanceManager) | Windows tray app for Dell laptops: switch battery charge profiles and Dell Optimizer performance modes in one click | C# |
+| [**Master-Thesis**](https://github.com/proxjack/Master-Thesis) | M.Sc. thesis in Electronic Engineering <!-- TODO: add the topic in a few words --> | LaTeX |
+| [**Tesi_triennale**](https://github.com/proxjack/Tesi_triennale) | B.Sc. thesis in Electronic Engineering, 2023/2024 <!-- TODO: add the topic --> | LaTeX |
+| [**TestBoard**](https://github.com/proxjack/TestBoard) | <!-- TODO: describe it --> Test board | HTML |
 
-<p align="left">
-  Java
-</p>
-
-
-<!--
-
-
-![Javascript](https://img.shields.io/badge/Javascript-F0DB4F?style=for-the-badge&labelColor=black&logo=javascript&logoColor=F0DB4F)
-![Typescript](https://img.shields.io/badge/Typescript-007acc?style=for-the-badge&labelColor=black&logo=typescript&logoColor=007acc)
-![React](https://img.shields.io/badge/-React-61DBFB?style=for-the-badge&labelColor=black&logo=react&logoColor=61DBFB)
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Nodejs](https://img.shields.io/badge/Nodejs-3C873A?style=for-the-badge&labelColor=black&logo=node.js&logoColor=3C873A)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![SASS Badge](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
-![Ant-Design](https://img.shields.io/badge/AntDesign-0170FE?style=for-the-badge&logo=antdesign&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_CSS-092749?style=for-the-badge&logo=tailwindcss&logoColor=06B6D4&labelColor=000000)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
-![Strapi](https://img.shields.io/badge/strapi-2E7EEA?style=for-the-badge&logo=strapi&logoColor=white)
-![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)
-![Redux](https://img.shields.io/badge/Redux-593D88?style=for-the-badge&logo=redux&logoColor=white)
-![React Query](https://img.shields.io/badge/-React_Query-FF4154?style=for-the-badge&logo=react%20query&logoColor=white)
-![VSCode](https://img.shields.io/badge/Visual_Studio-0078d7?style=for-the-badge&logo=visual%20studio&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-
-<br/>
-
-## Top Open Source -
-[![iTasks](https://github-readme-stats.vercel.app/api/pin/?username=alsiam&repo=itasks&border_color=7F3FBF&bg_color=0D1117&title_color=C9D1D9&text_color=8B949E&icon_color=7F3FBF)](https://github.com/alsiam/itasks)
-[![urFolio](https://github-readme-stats.vercel.app/api/pin/?username=alsiam&repo=urfolio&border_color=7F3FBF&bg_color=0D1117&title_color=C9D1D9&text_color=8B949E&icon_color=7F3FBF)](https://github.com/alsiam/urfolio)
-[![Web Projects](https://github-readme-stats.vercel.app/api/pin/?username=alsiam&repo=web-projects&border_color=7F3FBF&bg_color=0D1117&title_color=C9D1D9&text_color=8B949E&icon_color=7F3FBF)](https://github.com/alsiam/web-projects)
-[![Al Siam Readme](https://github-readme-stats.vercel.app/api/pin/?username=alsiam&repo=alsiam&border_color=7F3FBF&bg_color=0D1117&title_color=C9D1D9&text_color=8B949E&icon_color=7F3FBF)](https://github.com/alsiam/alsiam)
-
-<p align="left">
-  <a href="https://github.com/alsiam?tab=repositories" target="_blank"><img alt="All Repositories" title="All Repositories" src="https://img.shields.io/badge/-All%20Repos-2962FF?style=for-the-badge&logo=koding&logoColor=white"/></a>
-</p>
-
-<br/>
-<hr/>
-<br/>
-
-<p align="center">
-  <a href="https://github.com/alsiam">
-    <img src="https://github-readme-streak-stats.herokuapp.com/?user=alsiam&theme=radical&border=7F3FBF&background=0D1117" alt="Saif's GitHub streak"/>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/alsiam">
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=alsiam&theme=radical" alt="Al Siam's GitHub Contribution"/>
-  </a>
-</p>
-
-
-<a> 
-    <a href="https://github.com/alsiam"><img alt="Al Siam's Github Stats" src="https://denvercoder1-github-readme-stats.vercel.app/api?username=alsiam&show_icons=true&count_private=true&theme=react&border_color=7F3FBF&bg_color=0D1117&title_color=F85D7F&icon_color=F8D866" height="192px" width="49.5%"/></a>
-  <a href="https://github.com/alsiam"><img alt="Al Siam's Top Languages" src="https://denvercoder1-github-readme-stats.vercel.app/api/top-langs/?username=alsiam&langs_count=8&layout=compact&theme=react&border_color=7F3FBF&bg_color=0D1117&title_color=F85D7F&icon_color=F8D866" height="192px" width="49.5%"/></a>
-  <br/>
-</a>
-
-
-![Al Siam's Graph](https://github-readme-activity-graph.vercel.app/graph?username=alsiam&custom_title=Al%20Siam's%20GitHub%20Activity%20Graph&bg_color=0D1117&color=7F3FBF&line=7F3FBF&point=7F3FBF&area_color=FFFFFF&title_color=FFFFFF&area=true)
+<!-- TODO: a 3D render or a photo of a board you designed makes this section stand out:
+<p align="center"><img src="assets/board-render.png" width="70%" alt="PCB render" /></p>
 -->
+
+## 6 · Revision History
+
+| Rev | Date | Changes |
+|:---:|:----:|:--------|
+| C | 2026 | M.Sc. in Electronic Engineering <!-- TODO: check the year, add current role --> |
+| B | 2024 | B.Sc. in Electronic Engineering |
+| A | —    | First power-on: soldering iron, a breadboard and a lot of curiosity |
+
+---
+
+<p align="center">
+  <sub>This datasheet is subject to change without notice. · <a href="https://linkedin.com/in/jacopo-garau">Contact the manufacturer</a></sub>
+</p>
